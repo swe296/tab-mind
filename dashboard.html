@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>TabMind Workspace</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    
+    /* Design System Tokens - Light Mode Default */
+    :root[data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-input: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --brand: #4f46e5;
+      --brand-hover: #4338ca;
+      --brand-light: #e0e7ff;
+      --emerald-bg: #e6f4ea;
+      --emerald-txt: #137333;
+      --border-color: #e2e8f0;
+      --sidebar-bg: #ffffff;
+    }
+
+    /* Design System Tokens - True Dark Mode */
+    :root[data-theme="dark"] {
+      --bg-main: #090d16;
+      --bg-card: #131b2e;
+      --bg-input: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --brand: #6366f1;
+      --brand-hover: #4f46e5;
+      --brand-light: rgba(99, 102, 241, 0.15);
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-txt: #34d399;
+      --border-color: #223049;
+      --sidebar-bg: #0d1527;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; transition: background-color 0.2s, color 0.2s; }
+
+    /* Navigation Panel */
+    aside { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); padding: 32px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: background-color 0.2s, border-color 0.2s; }
+    .brand-logo { font-size: 18px; font-weight: 700; color: var(--text-main); margin-bottom: 40px; letter-spacing: -0.5px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .brand-logo::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--brand); border-radius: 50%; }
+    
+    .nav-links { display: flex; flex-direction: column; gap: 8px; }
+    .nav-item { display: flex; align-items: center; padding: 12px 16px; color: var(--text-muted); border-radius: 12px; font-weight: 500; font-size: 14px; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+    .nav-item.active { background-color: var(--brand-light); color: var(--brand); font-weight: 600; }
+    .nav-item:hover:not(.active) { background-color: var(--bg-main); color: var(--text-main); }
+
+    /* Theme Toggle Action Button */
+    .theme-toggle-btn { margin-top: auto; padding: 12px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+    .theme-toggle-btn:hover { background: var(--bg-main); }
+
+    /* View Structures */
+    main { flex: 1; padding: 48px 64px; max-width: 1200px; margin: 0 auto; width: 100%; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; }
+    h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.5px; }
+    header p { color: var(--text-muted); font-size: 14px; }
+
+    .metric-badge { background: var(--bg-card); border: 1px solid var(--border-color); padding: 10px 18px; border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    #ramSaved { color: var(--emerald-txt); font-weight: 700; margin-left: 4px; }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Premium Control Bar: Search + Categorization + Date Sorting */
+    .controls-wrapper { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; background: var(--bg-card); border: 1px solid var(--border-color); padding: 20px; border-radius: 16px; }
+    .search-row { display: flex; gap: 12px; }
+    .search-input { flex: 1; padding: 12px 16px; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; font-family: inherit; font-size: 14px; color: var(--text-main); outline: none; }
+    .search-input:focus { border-color: var(--brand); }
+    
+    .sort-dropdown { padding: 12px 16px; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: 10px; font-family: inherit; font-size: 13px; color: var(--text-main); outline: none; cursor: pointer; font-weight: 500; }
+    
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border-color); padding-top: 16px; }
+    .filter-btn { padding: 6px 14px; border: 1px solid var(--border-color); background: transparent; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.15s; }
+    .filter-btn.active { background: var(--brand); color: #ffffff; border-color: var(--brand); }
+
+    /* Dynamic Production Card Architecture */
+    .grid-workspace { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+    .tab-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s ease; }
+    .tab-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.03); border-color: var(--brand); }
+    
+    .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+    
+    /* Core Theme Color Classes */
+    .tag.blue { background: #e0f2fe; color: #0369a1; }
+    .tag.purple { background: #f3e8ff; color: #6b21a8; }
+    .tag.red { background: #fee2e2; color: #b91c1c; }
+    .tag.green { background: #d1fae5; color: #065f46; }
+    .tag.amber { background: #fef3c7; color: #92400e; }
+    
+    /* Dark Mode Tag Adapters */
+    [data-theme="dark"] .tag.blue { background: rgba(3, 105, 161, 0.2); color: #38bdf8; }
+    [data-theme="dark"] .tag.purple { background: rgba(107, 33, 168, 0.2); color: #e9d5ff; }
+    [data-theme="dark"] .tag.red { background: rgba(185, 28, 28, 0.2); color: #fca5a5; }
+    [data-theme="dark"] .tag.green { background: rgba(6, 95, 70, 0.2); color: #34d399; }
+    [data-theme="dark"] .tag.amber { background: rgba(146, 64, 14, 0.2); color: #fbbf24; }
+
+    .card-date { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .card-intent { font-size: 15px; font-weight: 600; color: var(--text-main); line-height: 1.5; margin-bottom: 12px; }
+    .card-link { font-size: 13px; color: var(--brand); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 24px; font-weight: 500; word-break: break-all; }
+    .card-link:hover { text-decoration: underline; }
+    
+    .resolve-btn { width: 100%; background-color: var(--text-main); color: var(--bg-card); border: 1px solid var(--border-color); padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .resolve-btn:hover { background-color: var(--brand); color: #ffffff; border-color: var(--brand); }
+
+    /* Clean Empty States */
+    .empty-state { grid-column: 1 / -1; padding: 64px; text-align: center; border: 1px dashed var(--border-color); border-radius: 16px; background: var(--bg-card); }
+    .empty-state h3 { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+    .empty-state p { font-size: 13px; color: var(--text-muted); }
+
+    /* Industrial Dashboard Metric Cards */
+    .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .analytics-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .analytics-card h4 { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .analytics-num { font-size: 32px; font-weight: 700; color: var(--brand); tracking: -1px; }
+    .analytics-num.success { color: var(--emerald-txt); }
+    
+    .version-tag { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <aside>
+    <div>
+      <div class="brand-logo">TabMind</div>
+      <div class="nav-links">
+        <div id="navVault" class="nav-item active">Vault Items</div>
+        <div id="navAnalytics" class="nav-item">Analytics</div>
+      </div>
+    </div>
+    
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <button id="themeToggle" class="theme-toggle-btn">Toggle Theme</button>
+      <div class="version-tag">Production Build v1.5</div>
+    </div>
+  </aside>
+
+  <main>
+    <div id="panelVault" class="view-panel active">
+      <header>
+        <div>
+          <h2>Operational Focus Vault</h2>
+          <p>Context records isolated from background processes to optimize cognitive throughput.</p>
+        </div>
+        <div class="metric-badge">Memory Recovered: <span id="ramSaved">0 MB</span></div>
+      </header>
+
+      <div class="controls-wrapper">
+        <div class="search-row">
+          <input type="text" id="searchInput" class="search-input" placeholder="Query stored allocations by keyword...">
+          <input type="date" id="dateFilterInput" class="sort-dropdown" title="Filter by explicit date">
+          <select id="dateSort" class="sort-dropdown">
+            <option value="newest">Newest Stored First</option>
+            <option value="oldest">Oldest Stored First</option>
+          </select>
+        </div>
+        
+        <div class="filter-bar" id="dynamicFilterBar"></div>
+      </div>
+
+      <div id="tabContainer" class="grid-workspace"></div>
+    </div>
+
+    <div id="panelAnalytics" class="view-panel">
+      <header>
+        <div>
+          <h2>System Performance Analytics</h2>
+          <p>Quantifiable measurements of recovered browser execution environments.</p>
+        </div>
+      </header>
+      
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h4>Intercepted Allocations</h4>
+          <div id="statTotalTabs" class="analytics-num">0</div>
+        </div>
+        <div class="analytics-card">
+          <h4>Volatile RAM Restored</h4>
+          <div id="statTotalRam" class="analytics-num">0 MB</div>
+        </div>
+        <div class="analytics-card">
+          <h4>System Performance Multiplier</h4>
+          <div class="analytics-num success">1.42x</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

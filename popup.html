@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>TabMind Popup</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+      
+      body { width: 340px; font-family: 'Plus Jakarta Sans', sans-serif; padding: 20px; margin: 0; background-color: #ffffff; color: #0f172a; }
+      h3 { margin: 0 0 16px 0; font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+      label { font-size: 11px; font-weight: 700; color: #64748b; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+      
+      input, select { width: 100%; padding: 10px 12px; box-sizing: border-box; margin-bottom: 16px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: inherit; font-size: 13px; outline: none; background: #f8fafc; color: #0f172a; }
+      input:focus, select:focus { border-color: #4f46e5; background: #ffffff; }
+      
+      /* Dynamic Tag Track Layout */
+      .category-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; max-height: 110px; overflow-y: auto; padding: 2px; }
+      
+      /* Upgraded Interactive Chip Tokens */
+      .cat-chip { 
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px; 
+        border: 1px solid #e2e8f0; 
+        background: #f8fafc; 
+        border-radius: 8px; 
+        font-size: 11px; 
+        font-weight: 600; 
+        cursor: pointer; 
+        transition: all 0.2s; 
+        text-transform: uppercase; 
+      }
+      .cat-chip.selected { border-color: #0f172a; background: #0f172a; color: #ffffff; }
+
+      /* Subtle Delete Sub-Button Element */
+      .delete-tag-x {
+        margin-left: 2px;
+        padding: 0 4px;
+        border-radius: 4px;
+        color: #94a3b8;
+        font-size: 12px;
+        font-weight: bold;
+        transition: all 0.1s;
+      }
+      .delete-tag-x:hover {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .cat-chip.selected .delete-tag-x {
+        color: #cbd5e1;
+      }
+      .cat-chip.selected .delete-tag-x:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fee2e2;
+      }
+
+      /* Inline Tag Creator Form Block */
+      .tag-creator-form { display: flex; gap: 8px; margin-bottom: 20px; border-top: 1px dashed #e2e8f0; padding-top: 14px; }
+      .tag-creator-form input { margin-bottom: 0; flex: 2; }
+      .tag-creator-form select { margin-bottom: 0; flex: 1; padding: 10px 6px; }
+      .add-tag-btn { padding: 10px 14px; background: #e2e8f0; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+      .add-tag-btn:hover { background: #cbd5e1; }
+
+      .main-btn { width: 100%; padding: 12px; background-color: #4f46e5; color: white; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px; transition: background-color 0.2s; }
+      .main-btn:hover { background-color: #4338ca; }
+      .dash-link { display: block; text-align: center; font-size: 12px; margin-top: 16px; color: #4f46e5; text-decoration: none; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <h3>TabMind</h3>
+    
+    <label>Why are you saving this?</label>
+    <input type="text" id="intentInput" placeholder="Context or action intent...">
+    
+    <label>Assign Workspace Tag</label>
+    <div class="category-group" id="chipContainer">
+      <!-- Dynamic chips and delete hooks inject here from popup.js -->
+    </div>
+    
+    <div class="tag-creator-form">
+      <input type="text" id="newTagInput" placeholder="Create custom #tag...">
+      <select id="newTagColor">
+        <option value="blue">Blue</option>
+        <option value="purple">Purple</option>
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="amber">Amber</option>
+      </select>
+      <button type="button" id="addTagBtn" class="add-tag-btn">+</button>
+    </div>
+    
+    <button id="saveBtn" class="main-btn">Store Context & Close</button>
+    <a href="dashboard.html" target="_blank" class="dash-link">Open Focus Vault →</a>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Mind - Remember The Why",
+  "version": "1.5.5",
+  "description": "Saves your intent before your tabs turn into a graveyard.",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
